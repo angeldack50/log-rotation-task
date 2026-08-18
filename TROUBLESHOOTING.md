@@ -116,3 +116,45 @@ The script uses `count=$count+1`, which does not perform arithmetic addition.
 
 ### Fix
 Initialize the counter and use Bash arithmetic expansion to increment it.
+
+## Bug 5 - Missing Argument Validation
+
+### Symptom
+The script continues running when the required arguments are missing.
+
+### PREDICT
+I predict the script will not show a clear usage message when the required arguments are missing.
+
+### RUN
+Command:
+
+`bash -x rotate_logs.sh`
+
+Output:
+
+`+ archive_dir=`
+
+`+ log_dir=`
+
+`++ find '/*.log' -mtime +7`
+
+`find: ‘/*.log’: No such file or directory`
+
+`Archived 0 files`
+
+Command:
+
+`echo $?`
+
+Output:
+
+`0`
+
+### EXPLAIN
+My prediction was correct. The script continued running with empty arguments and returned exit code 0 even though the required arguments were missing.
+
+### Root Cause
+The script does not validate that both required arguments are provided before using them.
+
+### Fix
+Check the number of arguments before running the script. Print a usage message and exit with a non-zero status when the arguments are missing.
