@@ -54,3 +54,33 @@ Multiple Bash commands were joined together without proper line breaks or separa
 
 ### Fix
 Separate the joined commands into valid Bash statements.
+
+## Bug 3 - Unquoted Variables
+
+### Symptom
+The script fails when a log filename contains a space.
+
+### PREDICT
+I predict the script will still fail on "old file.log" because `$f` is not quoted when it is passed to `find`.
+
+### RUN
+Command:
+
+`bash -x rotate_logs.sh archive logs`
+
+Output:
+
+`++ find logs/old file.log -mtime +7`
+
+`find: 'logs/old': No such file or directory`
+
+`find: 'file.log': No such file or directory`
+
+### EXPLAIN
+My prediction was correct. The loop now finds the full filename, but the unquoted `$f` is split into separate arguments when passed to `find`.
+
+### Root Cause
+Variables containing file paths are not quoted.
+
+### Fix
+Quote variables when they are used as file paths.
