@@ -158,3 +158,29 @@ The script does not validate that both required arguments are provided before us
 
 ### Fix
 Check the number of arguments before running the script. Print a usage message and exit with a non-zero status when the arguments are missing.
+
+## Bug 6 - Missing Strict Error Handling
+
+### Symptom
+The script does not enable strict Bash error handling.
+
+### PREDICT
+I predict ShellCheck may warn that `set -euo pipefail` is missing.
+
+### RUN
+Command:
+
+`shellcheck rotate_logs.sh`
+
+Output:
+
+No warnings were reported.
+
+### EXPLAIN
+My prediction was wrong. ShellCheck reported no warnings because it does not require `set -euo pipefail`. However, the script still needs strict error handling as required by the task.
+
+### Root Cause
+The script does not enable Bash strict error handling.
+
+### Fix
+Add `set -euo pipefail` near the top of the script.
