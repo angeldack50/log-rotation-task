@@ -184,3 +184,45 @@ The script does not enable Bash strict error handling.
 
 ### Fix
 Add `set -euo pipefail` near the top of the script.
+
+## Bug 7 - Script Is Not Executable
+
+### Symptom
+The script can be run with Bash, but it cannot be executed directly.
+
+### PREDICT
+I predict `./rotate_logs.sh archive logs` will fail with a permission error because the script has 644 permissions and does not have execute permission.
+
+### RUN
+Command:
+
+`ls -l rotate_logs.sh`
+
+Output:
+
+`-rw-r--r-- ... rotate_logs.sh`
+
+Command:
+
+`./rotate_logs.sh archive logs`
+
+Output:
+
+`-bash: ./rotate_logs.sh: Permission denied`
+
+Command:
+
+`echo $?`
+
+Output:
+
+`126`
+
+### EXPLAIN
+My prediction was correct. The file exists, but it cannot be executed directly because it does not have execute permission.
+
+### Root Cause
+The script has 644 permissions, so the execute permission is not enabled.
+
+### Fix
+Add execute permission to the script.
