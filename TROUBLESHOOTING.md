@@ -84,3 +84,35 @@ Variables containing file paths are not quoted.
 
 ### Fix
 Quote variables when they are used as file paths.
+
+## Bug 4 - Broken Counting Logic
+
+### Symptom
+The script prints an incorrect number of archived files.
+
+### PREDICT
+I predict the count will be incorrect because `count=$count+1` does not perform arithmetic in Bash.
+
+### RUN
+Command:
+
+`bash -x rotate_logs.sh archive logs`
+
+Output:
+
+`+ count=+1`
+
+`+ count=+1+1`
+
+`+ echo 'Archived +1+1 files'`
+
+`Archived +1+1 files`
+
+### EXPLAIN
+My prediction was correct. Bash treated the value as text instead of performing arithmetic.
+
+### Root Cause
+The script uses `count=$count+1`, which does not perform arithmetic addition.
+
+### Fix
+Initialize the counter and use Bash arithmetic expansion to increment it.
